@@ -3,6 +3,9 @@
 **keiko-tools** is a part of the distributed Keiko JAR file (`keiko-plugin-inspector-x.y.z.jar`) that allows you to manage certain parts of Keiko at any time with easy, even if your Minecraft server is not running. This is achieved by making the distributed JAR not only a plugin container, but also an **executable Java file** with traditional META-INF and MANIFEST.MF stuff.
 
 
+Keiko Tools can be safely ran and used **even if you server is already running**.
+
+
 ## Running
 
 To run **keiko-tools**, just execute the Keiko plugin JAR just like an ordinary executable Java file: 
