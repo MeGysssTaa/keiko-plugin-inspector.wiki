@@ -1,0 +1,113 @@
+## About
+
+**Keiko Domain Access Control** (DAC) is basically the Keiko's `SecurityManager` object that's attached to the JVM at boot. It allows you to monitor and restrict plugins' activity using **rules**.
+
+
+## Rules, and what are they eaten with
+
+Keiko can't know for sure which actions you consider "safe" and which you consider "malicious". The rules system helps it determine that. Each action has an own section in the **Runtime Protect** configuration (`Keiko/config/runtimeprotect.yml`), with its own set of rules.
+
+
+### Shared (general, common) rules
+
+Such rules are effective for all **identities** (plugins or sources, we'll learn about this in detail a little bit later). These are:
+
+* **`notify`** — Tells DAC whether you want to receive notifications about plugins performing this kind of action (something like "Plugin MyCoolPlugin deleted file /home/server/sws-2/plugins/MyCoolPlugin/caches.dat", but even more detailed). Either `true` (enable) or `false` (disable).
+* **`default`** — Tells DAC what **kind of rule** should it apply to **identities** that have no special **rules** for them. Either `ALLOW` or `DENY`.
+
+
+### Identity-/argument-specific rules
+
+Such rules are only effective for certain **identities** performing the action with certain **arguments**. By **"identity"** we mean, generally speaking, **code source**, which can be one of:
+
+* **`PLUGIN`** — Name of plugin (as specified in its `plugin.yml`) that invoked this action.
+* **`SOURCE`** — Fully qualified class name (with package) and method name that invoked this action.
+* **`ALL`** — Used to create an argument-specific rule for all plugins and sources (no identity filtering).
+
+
+The basic rule syntax effective for all types of actions is:
+
+```
+<"ALLOW"/"DENY"> <identity> <argument-1> [argument-2] [...argument-n]
+```
+
+where `<identity>` should be something that identifies/filters code source, e.g.:
+
+* **`ALL`** — to accept calls from all sources (no filtering);
+* **`PLUGIN=PluginName`** — to only accept calls from plugin with name `PluginName`;
+* **`SOURCE=fully.qualified.ClassName`** — to only accept calls from class with name `ClassName` located in package `fully.qualified`;
+* **`SOURCE=fully.qualified.ClassName#methodName`** — to only accept calls from method with name `methodName` of class with name `ClassName` located in package `fully.qualified`.
+
+
+You may have noticed that only one argument is marked as "required" in the above-stated syntax. That is not really correct. Actually, this means that there will always be **at least one argument** in all actions' rules configuration (just because Keiko's rules parser works that way), and the actual number of arguments is totally **action-dependent**.
+
+
+> Make sure to look at **configuration comments** to each action in [runtimeprotect.yml](https://github.com/MeGysssTaa/keiko-plugin-inspector/blob/master/src/main/resources/config/runtimeprotect.yml) for a more accurate syntax specific to the action you want to edit rules for.
+
+
+Actions whose rules take no arguments (e.g. `properties_access`, `socket_factory_set`, etc.) must be given `*` (an asterisk) as an argument. **Just because.**
+
+
+### Examples
+
+Let's take a look at the list of rules for action `file_read` and explain everything in detail:
+
+
+```yaml
+     # File read control.
+     #
+     # Rules syntax:
+     #
+     #     <"ALLOW"/"DENY"> <identity> <file name>
+     #
+     # Examples:
+     #
+     #     # Allow all plugins to create any plugins in their plugins/ folder:
+     #     - ALLOW ALL {plugins_folder}/{plugin_name}
+     #
+     #     # Forbid plugin "NotMalware4sure" to write in server's "server.properties" file:
+     #     - DENY PLUGIN=NotMalware4sure {server_folder}/server.properties
+1.   file_read:
+2.     notify: false
+3.     default: DENY
+4.     rules:
+5.       - ALLOW ALL {plugins_folder}/{plugin_name}
+6.       - ALLOW ALL {plugins_folder}/{plugin_name}/*
+7.       - ALLOW ALL {plugin_jar_path}
+8.       - ALLOW ALL {plugins_folder}/bStats/config.yml
+9.       - ALLOW ALL {plugins_folder}/PluginMetrics/config.yml
+10.      - ALLOW ALL /usr/lib/jvm/java-?*-oracle/jre/lib/*
+11.      - ALLOW ALL /tmp
+12.      - ALLOW SOURCE=com.comphenix.protocol.ProtocolLib#checkConflictingVersions {plugins_folder}
+13.      - ALLOW SOURCE=com.comphenix.protocol.ProtocolLib#checkConflictingVersions {plugins_folder}/*
+```
+
+In line `2` we tell Keiko that we do not want to see console messages like `Plugin XXX tried to read file YYY`. 
+
+In line `3` we tell that file read actions that do not fall under any of the **rules** stated **below** should be **denied**. The rules themselves go after line `4`. In particular, they are...
+
+`line 5`: allow all plugins to read contents of their own folder in `plugins/` (e.g. for plugin [Reflex](https://g.reflex.rip/spigot) that's `plugins/Reflex`.
+
+`line 6`: allow all plugins to read all files in their own folder in `plugins/` *(see above for details)*.
+
+`line 7`: allow all plugins to read their own JAR file (needed by plugins to extract files inside their JARs such as `config.yml` and other).
+
+`lines 8-9`: allow all plugins to read configuration files of `bStats` and `PluginMetrics` — used for statistics.
+
+`line 10`: allow all plugins to read files of the local JDK installation — needed by plugins that interact with security in any way, specifically, for encryption (Java Cryptograhpy Extension).
+
+`line 11`: allow all plugins to read contents of the machine's temporary folder (appears to be used somewhere deep, internally).
+
+`lines 12-13`: allow method `checkConflictingVersions` of class `ProtocolLib` in package `com.comphenix.protocol` to read contents of the server's `plugins/` folder and everything inside. Used by [ProtocolLib](https://www.spigotmc.org/resources/protocollib.1997/) to find incompatible plugins' versions.
+
+
+### Placeholders, variables, simple regular expressions (RegEx)
+
+As you may have noticed, there are several "strange" "magic" words/symbols used in DAC rules. Here is a complete list of all of them:
+
+* **`{server_folder}`** — Denotes your Minecraft server folder (e.g. `/home/john/minecraft/skywars-server-1`).
+* **`{plugins_folder}`** — Denotes your Minecraft server's `plugins/` folder (e.g. `/home/john/minecraft/skywars-server-1/plugins`)
+* **`{plugin_name}`** — Denotes name of the plugin that invoked this action (as specified in its `plugin.yml`).
+* **`{plugin_jar_path}`** — Denotes absolute path to JAR file of the plugin that invoked this action (e.g. `/home/john/minecraft/skywars-server-1/plugins/CoolChatFilter.jar`).
+* **`*` (wildcard/asterisk)** — *(Simple RegEx)* Implies any character sequence, including empty sequence. Can be literally whatever string of **any length**, including **no string (emptiness)**.
+* **`?` (question mark)** — *(Simple RegEx)* Implies exactly one character (any character, but at least one and at most one).
