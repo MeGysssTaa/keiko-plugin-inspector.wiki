@@ -111,3 +111,29 @@ As you may have noticed, there are several "strange" "magic" words/symbols used 
 * **`{plugin_jar_path}`** — Denotes absolute path to JAR file of the plugin that invoked this action (e.g. `/home/john/minecraft/skywars-server-1/plugins/CoolChatFilter.jar`).
 * **`*` (wildcard/asterisk)** — *(Simple RegEx)* Implies any character sequence, including empty sequence. Can be literally whatever string of **any length**, including **no string (emptiness)**.
 * **`?` (question mark)** — *(Simple RegEx)* Implies exactly one character (any character, but at least one and at most one).
+
+
+It may sometimes be needed to match symbols `*`/`?` as is, i.e. do not treat them as wildcards. You can do so by adding prefix `NO_WILDCARDS :: ` **(with a trailing space!)**:
+
+**Wildcards:**
+
+```
+command_execution:
+...
+rules:
+  - ALLOW ALL rm -rf plugins/*
+  # This will allow all plugins to execute commands like "rm -rf plugins/", 
+  # "rm -rf plugins/j", "rm -rf plugins/WQOIEOsajfd-qw214.jar", etc.
+```
+
+** No wildcards:**
+
+```
+command_execution:
+...
+rules:
+  - ALLOW ALL NO_WILDCARDS :: rm -rf plugins/*
+  # This will allow all plugins to execute exactly one command:
+  # "rm -rf plugins/*". Commands like "rm -rf plugins/sdf" will NOT work because
+  # the asterisk * symbol here is not a wildcard - it is a regular symbol. Same for "?".
+```
