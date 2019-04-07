@@ -126,7 +126,7 @@ rules:
   # "rm -rf plugins/j", "rm -rf plugins/WQOIEOsajfd-qw214.jar", etc.
 ```
 
-** No wildcards:**
+**No wildcards:**
 
 ```
 command_execution:
