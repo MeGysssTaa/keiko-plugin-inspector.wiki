@@ -123,7 +123,7 @@ It may sometimes be needed to match symbols `*`/`?` as is, i.e. do not treat the
 command_execution:
 ...
 rules:
-  - ALLOW ALL rm -rf plugins/*
+  - "ALLOW ALL rm -rf plugins/*"
   # This will allow all plugins to execute commands like "rm -rf plugins/", 
   # "rm -rf plugins/j", "rm -rf plugins/WQOIEOsajfd-qw214.jar", etc.
 ```
@@ -134,7 +134,7 @@ rules:
 command_execution:
 ...
 rules:
-  - ALLOW ALL NO_WILDCARDS :: rm -rf plugins/*
+  - "ALLOW ALL NO_WILDCARDS :: rm -rf plugins/*"
   # This will allow all plugins to execute exactly one command:
   # "rm -rf plugins/*". Commands like "rm -rf plugins/sdf" will NOT work because
   # the asterisk * symbol here is not a wildcard - it is a regular symbol. Same for "?".
