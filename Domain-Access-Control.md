@@ -139,3 +139,5 @@ rules:
   # "rm -rf plugins/*". Commands like "rm -rf plugins/sdf" will NOT work because
   # the asterisk * symbol here is not a wildcard - it is a regular symbol. Same for "?".
 ```
+
+> **NOTE:** the `NO_WILDCARDS :: ` prefix also disables all other RegExs in the rule (e.g. `[A-Z]` and similar).
