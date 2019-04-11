@@ -119,7 +119,7 @@ It may sometimes be needed to match symbols `*`/`?` as is, i.e. do not treat the
 
 **Wildcards:**
 
-```
+```yaml
 command_execution:
 ...
 rules:
@@ -130,7 +130,7 @@ rules:
 
 **No wildcards:**
 
-```
+```yaml
 command_execution:
 ...
 rules:
