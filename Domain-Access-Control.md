@@ -112,6 +112,8 @@ As you may have noticed, there are several "strange" "magic" words/symbols used 
 * **`*` (wildcard/asterisk)** — *(Simple RegEx)* Implies any character sequence, including empty sequence. Can be literally whatever string of **any length**, including **no string (emptiness)**.
 * **`?` (question mark)** — *(Simple RegEx)* Implies exactly one character (any character, but at least one and at most one).
 
+> **Ordinary regular expressions are also supported!** This means that you can also use stuff like `[a-zA-Z]{2,5}` to match from 2 to 5 Latin alphabet characters (both lower- and upper-case), and more! Google a bit to learn more about RegEx.
+
 
 It may sometimes be needed to match symbols `*`/`?` as is, i.e. do not treat them as wildcards. You can do so by adding prefix `NO_WILDCARDS :: ` **(with a trailing space!)**:
 
