@@ -41,4 +41,6 @@ Given a complete (absolute) path of certain files, you can exclude them from bei
     exclusions:
       - "/home/german/minecraft/survival-2/plugins/DontCheckForNatives-1.jar"
       - "/home/german/minecraft/survival-2/plugins/DontCheckForNatives-2.jar"
+      # NOTE: you can also use placeholder {plugins_folder}
+      - "{plugins_folder}/DontCheckForNatives-3.jar"
 ```
