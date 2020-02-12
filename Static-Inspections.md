@@ -33,6 +33,8 @@ By default, Keiko prevents your server from starting up when it detects OP-givin
 
 Given a complete (absolute) path of certain files, you can exclude them from being analyzed by certain static inspections: just put them in `exclusions` of the needed analysis, like this:
 
+> **NOTE:** you can also use placeholder `{plugins_folder}` to denote your server's plugins folder path, like in the third example below.
+
 
 ```yaml
   natives_loader:
@@ -41,6 +43,6 @@ Given a complete (absolute) path of certain files, you can exclude them from bei
     exclusions:
       - "/home/german/minecraft/survival-2/plugins/DontCheckForNatives-1.jar"
       - "/home/german/minecraft/survival-2/plugins/DontCheckForNatives-2.jar"
-      # NOTE: you can also use placeholder {plugins_folder}
+      # Or using placeholder:
       - "{plugins_folder}/DontCheckForNatives-3.jar"
 ```
