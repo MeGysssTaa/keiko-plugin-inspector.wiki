@@ -27,6 +27,15 @@ A welcome message will be displayed when you run the JAR if everything goes well
 You can make the commands list (help message) display at any time — just type `?` or `help`.
 
 
+## Notes
+
+Running **keiko-tools** is treated **almost like an ordinary server startup**. This means that:
+* Keiko will check for updates when you run **keiko-tools**,
+* Keiko will generate its working directory (`plugins/Keiko/`) if it did not exist yet and will install any missing configuration files,
+* all **keiko-tools** logs will be saved just like ordinary Keiko logs (`plugins/Keiko/logs`), and
+* Keiko will use the configurations and caches from its working directory (`plugins/Keiko/`) for standalone inspections (command **`inspect`**) and everything else.
+
+
 ## Exiting
 
 To exit **keiko-tools**, just type command `exit` or hit **Ctrl+C** — both is fine.
