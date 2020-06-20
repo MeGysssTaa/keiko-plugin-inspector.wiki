@@ -76,7 +76,7 @@ Let's take a look at the list of rules for action `file_read` and explain everyt
 7.       - ALLOW ALL {plugin_jar_path}
 8.       - ALLOW ALL {plugins_folder}/bStats/config.yml
 9.       - ALLOW ALL {plugins_folder}/PluginMetrics/config.yml
-10.      - ALLOW ALL /usr/lib/jvm/java-?*-oracle/jre/lib/*
+10.      - ALLOW ALL {java_folder}/*
 11.      - ALLOW ALL /tmp
 12.      - ALLOW SOURCE=com.comphenix.protocol.ProtocolLib#checkConflictingVersions {plugins_folder}
 13.      - ALLOW SOURCE=com.comphenix.protocol.ProtocolLib#checkConflictingVersions {plugins_folder}/*
@@ -94,7 +94,7 @@ In line `3` we tell that file read actions that do not fall under any of the **r
 
 `lines 8-9`: allow all plugins to read configuration files of `bStats` and `PluginMetrics` — used for statistics.
 
-`line 10`: allow all plugins to read files of the local JDK installation — needed by plugins that interact with security in any way, specifically, for encryption (Java Cryptograhpy Extension).
+`line 10`: allow all plugins to read files of the local JRE (Java Runtime Environment) installation — needed by plugins that interact with security in any way, specifically, for encryption (Java Cryptography Extension).
 
 `line 11`: allow all plugins to read contents of the machine's temporary folder (appears to be used somewhere deep, internally).
 
