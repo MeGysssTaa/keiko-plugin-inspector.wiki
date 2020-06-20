@@ -1,3 +1,8 @@
+# Some of the most common troubles users experience with Keiko
+* *"[My server does not start. It just shows 'killed.'](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Common-Issues-%7C-FAQ#1-my-server-does-not-start-it-just-shows-killed)"*
+* *"["JVM security manager is already set" error on BungeeCord.](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Common-Issues-%7C-FAQ#2jvm-security-manager-is-already-set-error-on-bungeecord)"*
+
+
 ### (1) My server does not start. It just shows `killed`.
 
 The explanation to this can be found in Keiko's main configuration file, `.../plugins/Keiko/config/global.yml`:
