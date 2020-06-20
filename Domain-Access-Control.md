@@ -105,12 +105,14 @@ In line `3` we tell that file read actions that do not fall under any of the **r
 
 As you may have noticed, there are several "strange" "magic" words/symbols used in DAC rules. Here is a complete list of all of them:
 
+* **`{java_folder}`** — Denotes your JRE (Java Runtime Environment) installation folder (e.g. `/opt/jvm/jdk1.8.0_251/jre`).
 * **`{server_folder}`** — Denotes your Minecraft server folder (e.g. `/home/john/minecraft/skywars-server-1`).
 * **`{plugins_folder}`** — Denotes your Minecraft server's `plugins/` folder (e.g. `/home/john/minecraft/skywars-server-1/plugins`)
 * **`{plugin_name}`** — Denotes name of the plugin that invoked this action (as specified in its `plugin.yml`).
 * **`{plugin_jar_path}`** — Denotes absolute path to JAR file of the plugin that invoked this action (e.g. `/home/john/minecraft/skywars-server-1/plugins/CoolChatFilter.jar`).
 * **`*` (wildcard/asterisk)** — *(Simple RegEx)* Implies any character sequence, including empty sequence. Can be literally whatever string of **any length**, including **no string (emptiness)**.
-* **`?` (question mark)** — *(Simple RegEx)* Implies exactly one character (any character, but at least one and at most one).
+* **`?` (question mark)** — *(Simple RegEx)* Implies at least **zero** and at most **one** character.
+* **`+` (plus)** — *(Simple RegEx)* Implies at least **one** character (like **`*`**, but does not match empty sequences).
 
 > **Ordinary regular expressions are also supported!** This means that you can also use stuff like `[a-zA-Z]{2,5}` to match from 2 to 5 Latin alphabet characters (both lower- and upper-case), and more! Google a bit to learn more about RegEx.
 
