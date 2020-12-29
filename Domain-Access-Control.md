@@ -38,6 +38,10 @@ where `<identity>` should be something that identifies/filters code source, e.g.
 * **`SOURCE=fully.qualified.ClassName`** — to only accept calls from class with name `ClassName` located in package `fully.qualified`;
 * **`SOURCE=fully.qualified.ClassName#methodName`** — to only accept calls from method with name `methodName` of class with name `ClassName` located in package `fully.qualified`.
 
+> **NOTE #1:** *class constructors* are also methods. Their name is `<init>`. *Constructors* are called whenever a new instance of a class (object) is created at runtime. **Any** class has a constructor. Constructors "without" additional code (that is explicitly written by programmer) are called *default*. For example, when the program creates a new instance of, say, class `AccountsManager` located in package `xyz.test`, it invokes method **`xyz.test.AccountsManager#<init>`**.
+
+> **NOTE #2:** *static blocks* are methods as well. Their name is `<clinit>`. Code in static blocks is normally called only once per class — upon its load by ClassLoader, usually upon the first access of other code to this class.
+
 
 You may have noticed that only one argument is marked as "required" in the above-stated syntax. That is not really correct. Actually, this means that there will always be **at least one argument** in all actions' rules configuration (just because Keiko's rules parser works that way), and the actual number of arguments is totally **action-dependent**.
 
