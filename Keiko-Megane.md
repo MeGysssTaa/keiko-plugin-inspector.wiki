@@ -25,7 +25,7 @@ You can exclude particular plugins or code sources from being analyzed by Keiko 
 ## List of run-time heuristics
 
 | Analysis name | Description | Threat remediation | Remediation details
-| :--- | :---
+| :--- | :---: | :---
 | `Heur.ForceOp` | Triggers when plugins give a player the server operator (OP) status (either by utilizing the Bukkit API or by dispatching the *"/op"* Minecraft command. | ✔ | Keiko can remove the server operator (OP) status (de-op the player) when this heuristic triggers.
 | `Heur.BookBackdoor` | Triggers when a player signs a book with title *"cmd"* in game. Under certain conditions, this book may be used to obtain a full access of your server. | ❌ | —
 
