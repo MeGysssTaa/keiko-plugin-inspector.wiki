@@ -6,6 +6,8 @@
 
 > `*` At the moment, Keiko does not run any program simulation. Its heuristics work on the fly. This means that Keiko Megane cannot stop malware from running. But it can notify you about its detection, and it can sometimes recover your server from the threat by "reverting" the suspected operations.
 
+*眼鏡 [megane]* is the Japanese word for *"glasses"*. The name illustrates the fact this module of Keiko works: observing the behavior of plugins in background, without directly interrupting their workflow or slowing down your server (unlike [DAC](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Domain-Access-Control)).
+
 
 ## Configuration
 
