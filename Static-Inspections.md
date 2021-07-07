@@ -1,39 +1,45 @@
 ## About
 
-"Static" inspections are inspections that run on server's early boot (startup), before any other plugins load. These are used by Keiko to analyze your plugins' bytecode and reveal any malicious parts before something bad happens.
+Static inspections are inspections that run before the server starts. These are used by Keiko to analyze your plugins' bytecode and reveal any vulnerable, unsafe, suspicious, or malicious parts before anything bad happens.
+
+
+## Result types
+
+After inspecting a plugin, each of Keiko's enabled static analyses emits a list of results.
+
+| Result type | Description
+| :--- | :---
+| `clean` | Keiko believes that the analyzed code is absolutely clean.
+| `vulnerable` | Keiko detected code that may be unsafe to use, or that may create vulnerabilities on your server.
+| `suspicious` | Keiko detected code that may theoretically damage your server or steal your data (if used in that way).
+| `malicious` | Keiko detected code that is usually used to damage servers or steal data.
+
+
+## Configuration
+
+All static inspections' settings are placed inside `config/inspections.yml`.
 
 
 ## Countermeasures
 
-By default, Keiko determines the appropriate countermeasures for each violation (malware detection) automatically based on its suspicion confidence, the level of danger of the detected threat, and other factors. Here is a complete list of all possible countermeasures Keiko can execute:
+Countermeasures are actions that Keiko executes when facing a result of one of the types listed in the table above. You may make Keiko just warn when it detects vulnerable code, but abort server startup when it detects malware. Countermeasures are configured inside the `countermeasures` section of each individual static inspection. If a countermeasure is missing for some of the result types, then `always ignore` is inferred.
 
-* **`WARN`** — Print a warning about the detected threat with details, e.g. *"JAR SimpleForceOP.jar is likely MALICIOUS (confidence: 100.0%)! Details: Static.ForceOp[detected OP-giving command invocation using dispatchCommand in method onChat declared in class xyz/some/fishy/project/ChatListener]. It is adviced that you delete it."*.
-* **`ABORT_SERVER_STARTUP`** — Prevent server from continuing startup and shutdown forcibly, if possible. Used to prevent malicious plugins from being loaded/enabled. If the `allow_keiko_rage_quit` option of Keiko's **global configuration** is enabled, Keiko will attempt to kill the server process with `SIGKILL(9)`. This countermeasure expands **`WARN`**, and thus prints a warning prior to startup cancellation.
-* **`MOVE_TO_QUARANTINE`** — Move the infected file to [Keiko's quarantine](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Quarantine). This countermeasure expands **`ABORT_SERVER_STARTUP`**, and thus prints a warning and aborts server startup after moving the potential threat to [quarantine](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Quarantine).
-
-
-**You can overwrite** countermeasures for each particular inspection using the `overwrite_countermeasures` option. If value of this setting is empty, then Keiko will determine the appropriate countermeasures automatically. Example:
-
-
-```yaml
-  # ForceOP is usually referred to as code that gives specific player or a group of
-  # players server operator (OP) permissions using Player#setOp or Bukkit commands ("/op").
-  forceop:
-    enabled: true
-    overwrite_countermeasures: 'move to quarantine'
-    exclusions: []
-```
-
-By default, Keiko prevents your server from starting up when it detects OP-giving code in one of plugins. The above configuration will also tell Keiko to move the infected file to [quarantine](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Quarantine).
-
-> When parsing values under `overwrite_countermeasures`, Keiko automatically converts the value to upper-case and replaces all spaces with underscores. That is, `'move to quarantine'` will be treated the same way `'MOVE_TO_QUARANTINE'` would.
+| Countermeasure name | Description
+| :--- | :---
+| `always ignore` | Keiko will only print a warning, but will not abort server startup. **[default]**
+| `always abort` | Keiko will print a warning *and* abort server startup.
 
 
 ## Exclusions
 
-Given a complete (absolute) path of certain files, you can exclude them from being analyzed by certain static inspections: just put them in `exclusions` of the needed analysis, like this:
+If you trust a certain plugin or its part, but Keiko reports it as malicious, it is recommended to exclude this plugin (or only its trusted part(s), which is much more secure) from certain static inspections. To do so, add an appropriate filter in the `exclusions` list.
 
-> **NOTE:** you can also use placeholder `{plugins_folder}` to denote your server's plugins folder path, like in the third example below.
+| Filter syntax | Example | Description | Notes
+| :--- | :--- | :--- | :---
+| `FILE=<absolute path to file>` | `FILE={plugins_folder}/ProtocolLib.jar` | Filters file with name `ProtocolLib.jar` inside your `plugins/` folder. | This is usually unsafe, since other plugins' files can easily be renamed to `ProtocolLib.jar` as well, and thus bypass Keiko's checks.
+| `PLUGIN=<plugin name>` | `PLUGIN=ProtocolLib` | Filters Bukkit/Bungee plugin with name `ProtocolLib` (as defined in its `plugin.yml`). | Safer than filtering the file, but excludes too much. A plugin you trust and exclude fully may add new, malicious functionality in the future, which will bypass Keiko's checks.
+| `SOURCE=<fully qualified class name (fqcn)>` | `SOURCE=my.cool.PluginName` | Filters all code in class ("a big part of code") whose fully qualified name (that is, package ("folder") name + class name) is `my.cool.PluginName`. | Safer than the two previous types of filters, but still too broad. New, unexpected functionality may still be added inside excluded classes.
+| `SOURCE=fqcn#methodName` | `SOURCE=my.cool.PluginName#onEnable` | Filters code in all methods ("a small part of code") with name `onEnable` that belong to class whose fully qualified name is `my.cool.PluginName`. | Although still not ideal, this is the most "specific" and safe version. You only exclude a small trusted part of code, rather than a whole big part which may easily change.
 
 
 ```yaml
