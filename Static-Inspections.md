@@ -42,13 +42,39 @@ If you trust a certain plugin or its part, but Keiko reports it as malicious, it
 | `SOURCE=fqcn#methodName` | `SOURCE=my.cool.PluginName#onEnable` | Filters code in all methods ("a small part of code") with name `onEnable` that belong to class whose fully qualified name is `my.cool.PluginName`. | Although still not ideal, this is the most "specific" and safe version. You only exclude a small trusted part of code, rather than a whole big part which may easily change.
 
 
+## Configuration example
+
 ```yaml
-  natives_loader:
+  force_op:
     enabled: true
-    overwrite_countermeasures: ''
+    countermeasures:
+      malicious: always abort
     exclusions:
-      - "/home/german/minecraft/survival-2/plugins/DontCheckForNatives-1.jar"
-      - "/home/german/minecraft/survival-2/plugins/DontCheckForNatives-2.jar"
-      # Or using placeholder:
-      - "{plugins_folder}/DontCheckForNatives-3.jar"
+      - PLUGIN=LuckPerms
 ```
+
+This setup means that:
+* the `Static.ForceOp` inspection is enabled;
+* when this inspection detects a *malicious* plugin (that is, code that most likely contains the "force-op" hack), it will print a warning *and* will not let the server start;
+* when this inspection detects a *vulnerable* or *suspicious* plugin, it will only print a warning, but let the server start;
+* Bukkit/Bungee plugin with name `LuckPerms` will not be analyzed by this inspection.
+
+
+## List of static inspections
+
+**Note:** you can find more details in comments inside [`inspections.yml`](https://github.com/MeGysssTaa/keiko-plugin-inspector/blob/master/src/main/resources/config/inspections.yml).
+
+| Inspection name | Description | Compatible with RuntimeProtect*
+| :--- | :--- | :---:
+| `Static.DirectLeaks` | Detects pirated versions of plugins downloaded from (patched by) DirectLeaks. | ❌
+| `Static.ForceOp` | Detects plugins with the "force-op" hack — code that may give certain players the server operator (OP, admin) status under certain conditions. | ✔
+| `Static.NativesLoader` | Detects code that may link native (machine) code that cannot be analyzed or monitored by Keiko. | ✔
+| `Static.SystemExit` | Detects code that may cause the application (your Minecraft/Bungee server) to exit unexpectedly, without saving the current world state and plugin data properly, and thus corrupting your setup. | ✔
+| `Static.SystemProcess` | Detects code that may issue system (OS) commands, for example, `rm` (deletes any file (Linux)). | 🤔
+| `Static.CodeInjection` | Detects code that may modify itself or code that may modify other plugins' code at runtime (often viruses). | 🤔
+| `Static.PermissionsPluginsAbuse` | Detects code that explicitly interacts with server permissions plugins (such as LuckPerms, PermissionsEx, or Vault). May be similar to "force-op". | ❌
+
+`*` details:
+* ✔ there is a similar, fully-featured module in Keiko's [**RuntimeProtect**](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/RuntimeProtect) (Keiko can *fully* protect you from this type of threat while your server is running);
+* 🤔 there is a similar, not fully-featured module in Keiko's **RuntimeProtect** (Keiko can *partially/usually* protect you from this type of threat while your server is running);
+* ❌ there is no similar module in Keiko's **RuntimeProtect** (Keiko cannot protect you from this type of threat *at all* while your server is running).
