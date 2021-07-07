@@ -22,6 +22,11 @@ After inspecting a plugin, each of Keiko's enabled static analyses emits a list 
 All static inspections' settings are placed inside `config/inspections.yml`.
 
 
+## Caching
+
+Static inspections are slow. But scanning the same code over and over will *usually (read on for details)* not produce different results. For this reason, to make your server start *much* faster, Keiko caches all static analyses results — that is, it remembers the results from the previous server startup. Configuration changes, however, require the caches to be cleared — otherwise, they will take no effect. So make sure to clean the caches after tweaking your `inspections.yml! You can do so with [`tool:clean`](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Keiko-Tools:-Clean).
+
+
 ## Countermeasures
 
 Countermeasures are actions that Keiko executes when facing a result of one of the types listed in the table above. You may make Keiko just warn when it detects vulnerable code, but abort server startup when it detects malware. Countermeasures are configured inside the `countermeasures` section of each individual static inspection. If a countermeasure is missing for some of the result types, then `always ignore` is inferred.
