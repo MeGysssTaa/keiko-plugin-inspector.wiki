@@ -59,8 +59,10 @@ You may have noticed that only one argument is marked as "required" in the above
 
 Actions whose rules take no arguments (e.g. `properties_access`, `socket_factory_set`, etc.) must be given `*` (an asterisk) as an argument. **Just because.**
 
+**Bottom-most rules have higher priority.** This means that if rule `ALLOW ALL *` is *below* rule `DENY ALL *`, then Keiko will allow all plugins to perform this operation on all arguments. That is, the above operation will be overwritten. This may be used to define the "default" rules (for plugins that have no explicit rules for them below in the `rules` list), as shown in the example below.
 
-### Examples
+
+### Configuration example
 
 Let's take a look at the list of rules for action `file_read` and explain everything in detail:
 
@@ -80,9 +82,9 @@ Let's take a look at the list of rules for action `file_read` and explain everyt
      #     # Forbid plugin "NotMalware4sure" to write in server's "server.properties" file:
      #     - DENY PLUGIN=NotMalware4sure {server_folder}/server.properties
 1.   file_read:
-2.     notify: false
-3.     default: DENY
-4.     rules:
+2.     log: off
+3.     rules:
+4.       - DENY ALL *
 5.       - ALLOW ALL {plugins_folder}/{plugin_name}
 6.       - ALLOW ALL {plugins_folder}/{plugin_name}/*
 7.       - ALLOW ALL {plugin_jar_path}
@@ -94,9 +96,11 @@ Let's take a look at the list of rules for action `file_read` and explain everyt
 13.      - ALLOW SOURCE=com.comphenix.protocol.ProtocolLib#checkConflictingVersions {plugins_folder}/*
 ```
 
-In line `2` we tell Keiko that we do not want to see console messages like `Plugin XXX tried to read file YYY`. 
+In line `2` we tell Keiko that we do not want to see console messages like `Plugin XXX has just read file YYY`. 
 
-In line `3` we tell that file read actions that do not fall under any of the **rules** stated **below** should be **denied**. The rules themselves go after line `4`. In particular, they are...
+`line 3`: begin our rules list for operation `file_read`.
+
+`line 4`: prevent all plugins from reading any files. Plugins/files that will not match any of the filters *below* this rule will get their file read calls suspended. But plugins/files that will match an `ALLOW` filter *below* will overwrite the rule in this line (#4), and will be allowed to perform the file read operation.
 
 `line 5`: allow all plugins to read contents of their own folder in `plugins/` (e.g. for plugin [Reflex](https://g.reflex.rip/spigot) that's `plugins/Reflex`.
 
