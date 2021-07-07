@@ -25,7 +25,7 @@ When Keiko finishes analysis of your plugins, it may print a list of all detecte
 
 You need to answer *"yes"* or *"no"* in the [language](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Locales) you use to run Keiko (that is, if you are running Keiko in Russian, you *can* use words *"да"* and *"нет"* instead of *"yes"* and *"no"*, respectively). You *can* still use the "traditional" English `yes` and `no`, or their shorthands, `y` and `n`, in any locale, though. If you answer *"yes"*, the startup will proceed. If you answer *"no"*, Keiko will prevent the server from starting.
 
-You can also make the process of responding to this question automatic using [Keiko startup property](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Startup-Properties) `-Dkeiko.staticInspWarnsYes=true` (to always respond *"yes"*) or `staticInspWarnsYes=false` (to always respond *"no"*). **But this is not recommended:** instead, you should review the warnings, and either exclude the plugins you trust, or delete the plugins that you don't.
+You can also make the process of responding to this question automatic using [Keiko startup property](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Startup-Properties) `-Dkeiko.staticInspWarnsYes=true` (to always respond *"yes"*) or `...=false` (to always respond *"no"*). **But this is not recommended:** instead, you should review the warnings, and either exclude the plugins you trust, or delete the plugins that you don't.
 
 
 ## Configuration
