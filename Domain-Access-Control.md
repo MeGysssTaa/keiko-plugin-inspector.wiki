@@ -14,16 +14,23 @@ Keiko can't know for sure which actions you consider "safe" and which you consid
 
 ### Notifications (logging)
 
-Each operation has a `log` option, which specifies the [level of logging](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Log-Levels) that Keiko should use when a plugin performs this operation. For example, if you set `log: info` in settings for operation `file_read`, Keiko will print an *"info"* message whenever a plugin reads a file, as shown in the second picture at the top of this page.
+Each operation has a `log` option, which specifies the [level of logging](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Log-Levels) that Keiko should use when a plugin performs this operation. For example, if you set `log: info` in settings for operation `file_read`, Keiko will print an *"info"* message whenever a plugin reads a file, as shown in the second picture at the top of this page. In these notifications, you can see:
+
+* which operations was performed (there are both *system* operations (such as file read and connection open) and *minecraft* operations (such as player op and player de-op));
+* name of the plugin that performed this operation;
+* fully qualified name of the class that performed this operation (this class is inside the plugin whose name is reported);
+* name of the method that performed this operation (this method is inside the class whose fully qualified name is reported).
 
 
-### Identity-/argument-specific rules
+### Identity- and argument-specific rules
 
 Such rules are only effective for certain **identities** performing the action with certain **arguments**. By **"identity"** we mean, generally speaking, **code source**, which can be one of:
 
 * **`PLUGIN`** — Name of plugin (as specified in its `plugin.yml`) that invoked this action.
 * **`SOURCE`** — Fully qualified class name (with package) and method name that invoked this action.
 * **`ALL`** — Used to create an argument-specific rule for all plugins and sources (no identity filtering).
+
+Run-time identities specification is similar to the [static inspections exclusions syntax](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Static-Inspections#exclusions)
 
 
 The basic rule syntax effective for all types of actions is:
