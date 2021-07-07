@@ -17,6 +17,17 @@ After inspecting a plugin, each of Keiko's enabled static analyses emits a list 
 | `malicious` | Keiko detected code that is usually used to damage servers or steal data.
 
 
+## Warnings
+
+When Keiko finishes analysis of your plugins, it may print a list of all detected warnings. Most warnings will be non-critical — those relate to results of all types other than `malicious`. Critical warnings are produced by results of type `malicious`, and usually lead to Keiko forbidding the server to start (unless otherwise configured). If Keiko did not produce any critical warnings, but there are still warnings of other types, you will be asked whether you want the server to start anyway or not explicitly:
+
+![](https://github.com/MeGysssTaa/keiko-plugin-inspector/raw/master/img/wiki/static_inspections_no_critical.png)
+
+You need to answer *"yes"* or *"no"* in the [language](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Locales) you use to run Keiko (that is, if you are running Keiko in Russian, you *can* use words *"да"* and *"нет"* instead of *"yes"* and *"no"*, respectively). You *can* still use the "traditional" English `yes` and `no`, or their shorthands, `y` and `n`, in any locale, though. If you answer *"yes"*, the startup will proceed. If you answer *"no"*, Keiko will prevent the server from starting.
+
+You can also make the process of responding to this question automatic using [Keiko startup property](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Startup-Properties) `-Dkeiko.staticInspWarnsYes=true` (to always respond *"yes"*) or `staticInspWarnsYes=false` (to always respond *"no"*). **But this is not recommended:** instead, you should review the warnings, and either exclude the plugins you trust, or delete the plugins that you don't.
+
+
 ## Configuration
 
 All static inspections' settings are placed inside `config/inspections.yml`. Take a look at the default configuration [**here**](https://github.com/MeGysssTaa/keiko-plugin-inspector/blob/master/src/main/resources/config/inspections.yml).
