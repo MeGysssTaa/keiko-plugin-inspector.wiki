@@ -1,19 +1,20 @@
 ## About
 
-**Keiko Domain Access Control** (DAC) is basically the Keiko's `SecurityManager` object that's attached to the JVM at boot. It allows you to monitor and restrict plugins' activity using **rules**.
+**Keiko Domain Access Control (DAC)** actively limits plugins' run-time permissions by preventing them from executing actions that they are not allowed to. It is capable of both logging almost all plugins' activity, and prevent suspicious operations from happening in the first place — before your server is damaged.
+
+![](https://github.com/MeGysssTaa/keiko-plugin-inspector/raw/master/img/wiki/dac_demo_1.png)
+
+![](https://github.com/MeGysssTaa/keiko-plugin-inspector/raw/master/img/wiki/dac_demo_2.png)
 
 
 ## Rules, and what are they eaten with
 
-Keiko can't know for sure which actions you consider "safe" and which you consider "malicious". The rules system helps it determine that. Each action has an own section in the **Runtime Protect** configuration (`Keiko/config/runtimeprotect.yml`), with its own set of rules.
+Keiko can't know for sure which actions you consider "safe" and which you consider "malicious". The rules system helps it determine that. Each action has an own section in the **RuntimeProtect** configuration ([`runtimeprotect.yml`](https://github.com/MeGysssTaa/keiko-plugin-inspector/blob/master/src/main/resources/config/runtimeprotect.yml)), with its own set of rules.
 
 
-### Shared (general, common) rules
+### Notifications (logging)
 
-Such rules are effective for all **identities** (plugins or sources, we'll learn about this in detail a little bit later). These are:
-
-* **`notify`** — Tells DAC whether you want to receive notifications about plugins performing this kind of action (something like "Plugin MyCoolPlugin deleted file /home/server/sws-2/plugins/MyCoolPlugin/caches.dat", but even more detailed). Either `true` (enable) or `false` (disable).
-* **`default`** — Tells DAC what **kind of rule** should it apply to **identities** that have no special **rules** for them. Either `ALLOW` or `DENY`.
+Each operation has a `log` option, which specifies the [level of logging](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Log-Levels) that Keiko should use when a plugin performs this operation. For example, if you set `log: info` in settings for operation `file_read`, Keiko will print an *"info"* message whenever a plugin reads a file, as shown in the second picture at the top of this page.
 
 
 ### Identity-/argument-specific rules
