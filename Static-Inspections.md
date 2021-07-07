@@ -2,6 +2,8 @@
 
 Static inspections are inspections that run before the server starts. These are used by Keiko to analyze your plugins' bytecode and reveal any vulnerable, unsafe, suspicious, or malicious parts before anything bad happens.
 
+![](https://github.com/MeGysssTaa/keiko-plugin-inspector/raw/master/img/wiki/static_inspections_demo.png)
+
 
 ## Result types
 
