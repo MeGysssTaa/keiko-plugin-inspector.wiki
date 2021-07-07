@@ -19,7 +19,7 @@ After inspecting a plugin, each of Keiko's enabled static analyses emits a list 
 
 ## Configuration
 
-All static inspections' settings are placed inside `config/inspections.yml`.
+All static inspections' settings are placed inside `config/inspections.yml`. Take a look at the default configuration [**here**](https://github.com/MeGysssTaa/keiko-plugin-inspector/blob/master/src/main/resources/config/inspections.yml).
 
 
 ## Caching
