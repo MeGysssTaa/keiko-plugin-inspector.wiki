@@ -37,7 +37,7 @@ All static inspections' settings are placed inside `config/inspections.yml`. Tak
 
 Static inspections are slow. But scanning the same code over and over will *usually (read on for details)* not produce different results. For this reason, to make your server start *much* faster, Keiko caches all static analyses results — that is, it remembers the results from the previous server startup. Configuration changes, however, require the caches to be cleared — otherwise, they will take no effect. So make sure to clean the caches after tweaking your `inspections.yml`! You can do so with [`tool:clean`](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Keiko-Tools:-Clean).
 
-All caches are stored inside [Keiko's`.artifacts` folder](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/The-%22.artifacts%22-Folder).
+All caches are stored inside [*Keiko's`.artifacts` folder*](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/The-%22.artifacts%22-Folder).
 
 
 ## Countermeasures
