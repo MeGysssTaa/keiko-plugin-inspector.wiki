@@ -1,6 +1,6 @@
 ## About
 
-**Keiko Megane** is a [heuristic-based](https://en.wikipedia.org/wiki/Heuristic_analysis)* runtime protection mechanism that detects suspicious behaviors of plugins while your server is running. It is able to recognize a variety of threats, and sometimes even remediate the damage they have done.
+**Keiko Megane** is a [heuristic-based](https://en.wikipedia.org/wiki/Heuristic_analysis)* runtime protection mechanism that detects suspicious behavior of plugins while your server is running. It is able to recognize a variety of threats, and sometimes even remediate the damage they have done.
 
 ![](https://github.com/MeGysssTaa/keiko-plugin-inspector/raw/master/img/wiki/megane_demo_force_op.png)
 
