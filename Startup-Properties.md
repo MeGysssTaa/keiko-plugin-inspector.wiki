@@ -22,7 +22,7 @@ Notice the `D` prefix before param names. **It is required!**
 Let's suppose you're usually running Keiko to start your 1.16.5 Spigot server with the following command:
 
 ```
-java -jar keiko.jar spigot-1.16.5.jar`
+java -jar keiko.jar spigot-1.16.5.jar
 ```
 
 Let's suppose you want Keiko's working directory to be `/home/my-server/keiko`, and you want to ignore the [non-release version](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Version-Types) warnings and always continue the startup anyway. To do so, replace the original command with something like this (**note:** the order of parameters does not matter):
