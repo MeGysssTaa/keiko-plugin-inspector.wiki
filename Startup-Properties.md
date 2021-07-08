@@ -16,3 +16,17 @@ Notice the `D` prefix before param names. **It is required!**
 | `keiko.staticInspWarnsYes` | Boolean — `true` or `false` | If set, Keiko will automatically respond to itself with *"yes"* (if `true`) or *"no"* (if `false`) to the *"Proceed anyway?"* question asked by the [static analyses manager](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Static-Inspections) when non-critical warnings are detected.
 | `keiko.notReleaseWarnYes` | Boolean — `true` or `false` | If set, Keiko will automatically respond to itself with *"yes"* (if `true`) or *"no"* (if `false`) to the *"Proceed anyway?"* question asked on startup when a [non-release version](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Version-Types) is detected.
 
+
+## Example
+
+Let's suppose you're usually running Keiko to start your 1.8.8 Spigot server with the following command:
+
+```
+java -jar keiko.jar spigot-1.8.8.jar`
+```
+
+Let's suppose you want Keiko's working directory to be `/home/my-server/keiko`, and you want to ignore the [non-release version](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Version-Types) warnings and always continue the startup anyway. To do so, replace the original command with something like this (**note:** the order of parameters does not matter):
+
+```
+java -Dkeiko.workDir=/home/my-server/keiko -Dkeiko.notReleaseWarnYes=true -jar spigot-1.8.8.jar
+```
