@@ -7,6 +7,6 @@ Be cautious when deleting particular files from this folder, though. Some files 
 
 ## File format
 
-Files within the `.artifacts` directory are *usually* stored as **GZIP-compressed JSON UTF-8 text files**. They are *not* encrypted. Do note that this format should be considered proprietary. You should *not* rely on these files or their format in any way.
+Files within the `.artifacts` directory are *usually* stored as **GZIP-compressed JSON UTF-8 text files**. They are *not* encrypted. Do note that this format should be considered proprietary. You should *not* rely on these files or their format in any way. The format of all or particular files may be changed any time, with or without a special notice.
 
 
