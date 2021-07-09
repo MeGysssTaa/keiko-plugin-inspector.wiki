@@ -16,6 +16,8 @@ When you run Keiko for the first time, it automatically remembers the checksums 
 * If you did *not* update ProtocolLib, then this warning means that it is strongly recommended to answer *"no"* (to abort server startup), delete ProtocolLib, and re-download it from the official source. After doing so, you'll probably still get this warning, because most-likely there've been some plugin updates since last time you downloaded it. This time, since you just re-downloaded the plugin from an official source, answer *"yes"*, and let Keiko remember the new checksum of the plugin.
 * If you *did* update ProtocolLib recently, then simply answer *"yes"*, and Keiko will remember the new, updated checksum of the reported plugin.
 
+Please note that everywhere in this article, ProtocolLib was used simply as an *example*. None of these instructions are directly tied to this specific plugin.
+
 
 ## Exclusions
 
