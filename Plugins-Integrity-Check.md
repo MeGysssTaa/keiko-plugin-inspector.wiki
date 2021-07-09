@@ -9,7 +9,7 @@ Keiko uses files in [the `.artifacts` folder](https://github.com/MeGysssTaa/keik
 
 ## Usage
 
-When you run Keiko for the first time, it automatically remembers the checksums of all of your currently installed plugins. It also automatically remembers the checksums of new plugins that you install. Now suppose some malicious plugin or a fishy server admin with FTP access has infected one of your plugins (for example, ProtocolLib). The next time you start your server Keiko will detect this change:
+When you run Keiko for the first time, it automatically remembers the checksums of all of your currently installed plugins. It also automatically remembers the checksums of new plugins that you install. Now suppose some malicious plugin or a fishy server admin with FTP access has infected one of your plugins (for example, ProtocolLib). The next time you start your server, Keiko will detect this change:
 
 ![](https://github.com/MeGysssTaa/keiko-plugin-inspector/raw/master/img/wiki/plugins_integrity_demo.png)
 
