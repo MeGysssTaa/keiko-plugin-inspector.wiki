@@ -1,11 +1,11 @@
-# Introduction
+## Introduction
 
 Keiko can display its messages in a variety of languages to make it easier for server administrators to understand what Keiko is trying to tell them. To switch locale, change the `locale` option of the **global config**.
 
 
 
 
-# Supported Locales
+## Supported Locales
 
 Here is a list of all locales Keiko supports at the moment:
 * **English:** `en_US` *(default)* — English (United States), by [German Vekhorev (DarksideCode)](https://github.com/MeGysssTaa).
@@ -14,7 +14,7 @@ Here is a list of all locales Keiko supports at the moment:
 
 
 
-# Help Keiko
+## Help Keiko
 
 **It would be really cool if Keiko was available in as many languages as possible!**
 
