@@ -9,7 +9,7 @@
 * **Protection**
     * [Plugins integrity check](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Plugins-Integrity-Check)
     * [Static inspections](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Static-Inspections)
-    * **RuntimeProtect**
+    * [**RuntimeProtect**](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/RuntimeProtect)
         * [Domain Access Control](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Domain-Access-Control)
         * [Keiko Megane](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Keiko-Megane)
 * [**Keiko Tools**](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Keiko-Tools)
