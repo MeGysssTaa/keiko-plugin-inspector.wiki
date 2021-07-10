@@ -1,41 +1,37 @@
 ## About
 
-**keiko-tools** is a part of the distributed Keiko JAR file (`keiko-plugin-inspector-x.y.z.jar`) that allows you to manage certain parts of Keiko at any time with easy, even if your Minecraft server is not running. This is achieved by making the distributed JAR not only a plugin container, but also an **executable Java file** with traditional META-INF and MANIFEST.MF stuff.
+**Keiko Tools** is a collection of programs that help you manage Keiko or audit your servers' security. All tools are shipped inside the Keiko executable (`keiko.jar`).
 
 
-> Keiko Tools can be safely ran and used **even if you server is already running**.
+## Usage
 
+To run a Keiko tool, simply run the Keiko executable just like you do it to [start your server (proxy)](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Installation-Instructions). But after `-jar keiko.jar`, *instead of* the path to the proxied executable (for example, `spigot-1.16.5.jar`), write `tool:tool_name`. 
 
-## Running
+For example, to run Keiko tool with name `clean` (more information about it below), use:
 
-To run **keiko-tools**, just execute the Keiko plugin JAR just like an ordinary executable Java file: 
-
-```bash
-# (assuming you are running this command in your Minecraft server's root directory)
-# Make sure to replace '1.0.0' with the version of Keiko you are using.
-username mcserver $ java -jar plugins/keiko-plugin-inspector-1.0.0.jar
+```
+java -jar keiko.jar tool:clean
 ```
 
-> **NOTE:** Keiko JAR must be installed in your server's `plugins/` folder to be executed. Otherwise an error will be displayed.
+Note that some tools expect additional arguments. Put those after tool name: `... tool:tool_name arg-1 arg-2 ... arg-N`. For example,
+
+```
+java -jar keiko.jar tool:code /home/me/some-argument-file.jar
+```
 
 
-## Using
+## Available tools
 
-A welcome message will be displayed when you run the JAR if everything goes well (like it should), which will guide you through the **commands** keiko-tools has. Basically, keiko-tools is just a **"shell"** that interprets specific Keiko **commands** that allow you to interact with Keiko, e.g. restoring files from [quarantine](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Quarantine) and more.
+Click on the tool name for more information and use cases.
 
-
-You can make the commands list (help message) display at any time — just type `?` or `help`.
+* [**clean**](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Keiko-Tools:-Clean)
+* [**code**](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Keiko-Tools:-Code)
 
 
 ## Notes
 
-Running **keiko-tools** is treated **almost like an ordinary server startup**. This means that:
-* Keiko will check for updates when you run **keiko-tools**,
-* Keiko will generate its working directory (`plugins/Keiko/`) if it did not exist yet and will install any missing configuration files,
-* Keiko will use the configurations and caches from its working directory (`plugins/Keiko/`) for standalone inspections (command **`inspect`**) and everything else, and
-* all **keiko-tools** logs will be saved just like ordinary Keiko logs (`plugins/Keiko/logs`).
-
-
-## Exiting
-
-To exit **keiko-tools**, just type command `exit` or hit **Ctrl+C** — both is fine.
+Running **a Keiko tool** is treated almost like an ordinary server startup (Keiko proxy). This means that:
+* Keiko will check for updates,
+* Keiko will generate its working directory if it did not exist yet and will install any missing configuration files,
+* Keiko will use the configurations and caches from its working directory for standalone inspections and everything else, and
+* all **Keiko Tools** logs will be saved just like ordinary Keiko logs.
