@@ -1,6 +1,6 @@
 ## Description
 
-Deletes [the `.artifacts` folder]() and prints deletion statistics (the number of files deleted, the number of bytes freed).
+Deletes [the `.artifacts` folder](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/The-%22.artifacts%22-Folder) and prints deletion statistics (the number of files deleted, the number of bytes freed).
 
 
 ## Usage
