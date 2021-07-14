@@ -23,5 +23,7 @@ Keiko's behavior is extensively customizable. Settings are grouped in separate c
 First of all, take a look at [*the `global.yml` configuration*](https://github.com/MeGysssTaa/keiko-plugin-inspector/blob/master/src/main/resources/config/global.yml) — its the easiest file to get started with. This config will allow you to customize the most generic parts of Keiko, such as the used [language (locale)](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Locales). We'll turn back to other configuration files a little bit later.
 
 
-## 
+## Artifacts
+
+In the `.artifacts` folder, Keiko stores temporary files that speed up startup. **Don't edit anything in this folder manually!** There is [a whole page on the wiki](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/The-%22.artifacts%22-Folder) dedicated to this folder if you're interested.
 
