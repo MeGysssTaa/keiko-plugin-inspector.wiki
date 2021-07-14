@@ -20,3 +20,31 @@ Sorted by "readiness/stability", ascending.
 
 
 Please note that if there are two or more builds with the same version number, then their novelty is tied to their build type. For example, version `4.0.0-pre` is considered *newer* than version `4.0.0-dev`, but *older* than version `4.0.0` (which is equivalent to `4.0.0-release`). Keep this in mind when updating!
+
+
+## Using dev builds
+
+Love feeling risky? Want to help Keiko's development? Great!
+
+To download a **development build** automatically published by the CI, navigate the *"Actions"* button on Keiko's GitHub page:
+
+![](https://github.com/MeGysssTaa/keiko-plugin-inspector/raw/master/img/wiki/using_dev_builds_1.png)
+
+Then click at the latest (top-most) label/change with a green tick ✔ (it means that the build is successfully built and auto-tested, but does *not* guarantee that it will work as expected!):
+
+![](https://github.com/MeGysssTaa/keiko-plugin-inspector/raw/master/img/wiki/using_dev_builds_2.png)
+
+(Note that the label near the tick does *not* express *all* the changes between this and the previous build — it only states the *last* of such changes. To actually see *all* changes made to Keiko, [see the commits history](https://github.com/MeGysssTaa/keiko-plugin-inspector/commits/master).)
+
+Then scroll down to the bottom of the page:
+
+![](https://github.com/MeGysssTaa/keiko-plugin-inspector/raw/master/img/wiki/using_dev_builds_3.png)
+
+Click at the bold **keiko-dev** label to start your download. That's it!
+
+Note that when you'll run a development build of Keiko, you'll have to confirm your awareness about its instability by answering *"yes"*:
+
+![](https://github.com/MeGysssTaa/keiko-plugin-inspector/raw/master/img/wiki/using_dev_builds_4.png)
+
+(you can also make this process automatic using [startup properties](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Startup-Properties)).
+
