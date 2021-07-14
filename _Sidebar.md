@@ -3,7 +3,7 @@
     * [How to install Keiko](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Installation-Instructions)
     * [How to use Keiko](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Getting-Started)
     * [Startup properties](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Startup-Properties)
-    * [Changing Keiko's language (locale)](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Locales)
+    * [Languages (locales)](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Locales)
     * [The `.artifacts` folder](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/The-%22.artifacts%22-Folder)
     * [Version types](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Version-Types)
     * [Log levels](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Log-Levels)
