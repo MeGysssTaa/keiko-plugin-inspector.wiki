@@ -72,6 +72,15 @@ It's also recommended to inspect reported plugins manually, if possible (for exa
 If you have questions and want me to help, for example, to take a look at a plugin's code that Keiko reports as malicious, [join Keiko's Discord server](https://discord.gg/QWHzCXX), and I'll be glad to help!
 
 
+### Keiko's principles
+
+Keiko does not contain "pure signature" checks. It attempts to have its analyses as broad/generic as possible. Keiko doesn't check if plugins are created by concrete authors or contain concrete methods. Instead, it checks for *behavior*, like *"this plugin sometimes may OP players on the server"* — Keiko doesn't care when, how, and for what.
+
+On the one hand, this makes Keiko considerably difficult to bypass and makes it somewhat resistant to so-called [zero-day attacks](https://en.wikipedia.org/wiki/Zero-day_(computing)). On the other hand, this makes false positives sometimes impossible to avoid, which requires significant time and effort of the user to fix (using rules and exclusions).
+
+**Much effort, but high reward!**
+
+
 
 
 ## Updating Keiko
