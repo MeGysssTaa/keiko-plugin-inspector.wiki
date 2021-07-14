@@ -44,5 +44,36 @@ The `LICENSE` file is just a verbatim copy of [Keiko's license](https://github.c
 
 
 
-## Static inspections
+## Protection
 
+Keiko offers several mechanisms to protect your server:
+
+* ensuring that plugins' code is not tampered or infected;
+* ensuring that plugins' code does not look suspicious;
+* ensuring that plugins' behavior at run-time does not look suspicious;
+* ensuring that plugins cannot just do anything they want at run-time by limiting their permissions (such as file and network access, and much more).
+
+There's a dedicated page for each of these protection mechanisms on the wiki. Refer to the sidebar or pages list for more information.
+
+
+## Keiko says a plugin is suspicious! False positives?
+
+There's a variety of ways Keiko can let you know if it believes a plugin looks suspicious. For example, it could abort your server startup saying a plugin contains "Force OP", or it could display an error at run-time reporting a plugin violates run-time security policies. 
+
+The very first thing you should do in such situations is *read the warning displayed by Keiko **carefully***. Usually, Keiko's warnings are very detailed and help you understand what exactly happened and why.
+
+After analyzing the warning ask yourself a question: *"How important is this warning? (Is it just some "potentially vulnerable" code, or is that almost certainly a backdoor/hack?) How much do I trust this plugin? What can I do?"*. Depending on how much you trust the reported plugin, and how severe Keiko's warning is, you should either delete the plugin or create a special *rule/exception* for it in the appropriate Keiko configuration so that Keiko knows you trust this plugin. This all is explained in detail on the appropriate pages of the wiki.
+
+It's also recommended to inspect reported plugins manually, if possible (for example, using decompilers or [Keiko's built-in disassembler](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Keiko-Tools:-Code)) to see if the part of code reported by Keiko is actually malicious. If that's not possible (for example, if you're not a programmer, and cannot read Java code), you should probably contain the author of the reported plugin, show them the warning Keiko has shown to you, and ask them: *"Why does Keiko say your plugin OPs some players on join?", "Why does your plugin attempt to read my whole `plugins` directory?"*.
+
+
+### Don't hesitate to ask!
+
+If you have questions and want me to help, for example, to take a look at a plugin's code that Keiko reports as malicious, [join Keiko's Discord server](https://discord.gg/QWHzCXX), and I'll be glad to help!
+
+
+
+
+## Updating Keiko
+
+By default, Keiko automatically downloads and installs new [release and pre-release](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Version-Types) versions when you run it. This means that as long as you have an Internet connection, you'll always be up to date, without having to bother updating manually. **It is strongly recommended to *read the change logs* for each update, though!**
