@@ -16,14 +16,21 @@ If you open Keiko's work dir in a file explorer, you'll see something similar to
 Let's walk through the most interesting stuff here quickly.
 
 
-## Configurations
+### Configurations
 
 Keiko's behavior is extensively customizable. Settings are grouped in separate configuration files for easier navigation. All configurations are in the **YAML** format, so if you're already familiar with setting up Bukkit/Bungee plugins, then you will have an easy time setting up Keiko. All settings are well-commented inside the configuration files themselves, and most settings have a dedicated article on the wiki as well.
 
 First of all, take a look at [*the `global.yml` configuration*](https://github.com/MeGysssTaa/keiko-plugin-inspector/blob/master/src/main/resources/config/global.yml) — its the easiest file to get started with. This config will allow you to customize the most generic parts of Keiko, such as the used [language (locale)](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Locales). We'll turn back to other configuration files a little bit later.
 
 
-## Artifacts
+### Artifacts
 
 In the `.artifacts` folder, Keiko stores temporary files that speed up startup. **Don't edit anything in this folder manually!** There is [a whole page on the wiki](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/The-%22.artifacts%22-Folder) dedicated to this folder if you're interested.
+
+
+### Logs
+
+Keiko creates log files in the `logs` folder, just like an ordinary Bukkit/Bungee server. But inside those, Keiko only stores *its own logs*. Your Minecraft server logs will still go to your server's old `logs` folder. Logs store a lot of useful information that you can then use for troubleshooting. 
+
+Keiko automatically deletes old logs periodically, so don't worry — it won't take much place on your disk!
 
