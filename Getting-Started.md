@@ -1,6 +1,8 @@
 > This guide will help you set up and configure Keiko. If you're looking for information on how to *install and run* Keiko instead, [see this guide](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Installation-Instructions).
 
 
+
+
 ## Keiko's working directory
 
 Keiko stores all its configuration files, logs, caches, and other data in its *working directory*. By default, Keiko chooses folder named `keiko` placed near the Keiko executable JAR as its working directory. So, if you installed Keiko JAR near your server JAR, then Keiko's work dir will be created in the same folder:
@@ -33,4 +35,14 @@ In the `.artifacts` folder, Keiko stores temporary files that speed up startup. 
 Keiko creates log files in the `logs` folder, just like an ordinary Bukkit/Bungee server. But inside those, Keiko only stores *its own logs*. Your Minecraft server logs will still go to your server's old `logs` folder. Logs store a lot of useful information that you can then use for troubleshooting. 
 
 Keiko automatically deletes old logs periodically, so don't worry — it won't take much place on your disk!
+
+
+### License
+
+The `LICENSE` file is just a verbatim copy of [Keiko's license](https://github.com/MeGysssTaa/keiko-plugin-inspector/blob/master/LICENSE). It's automatically created on each startup.
+
+
+
+
+## Static inspections
 
