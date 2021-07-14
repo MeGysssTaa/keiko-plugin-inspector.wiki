@@ -48,3 +48,4 @@ Note that when you'll run a development build of Keiko, you'll have to confirm y
 
 (you can also make this process automatic using [startup properties](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Startup-Properties)).
 
+### If you find a bug in a fresh development build, please report it! Use [Keiko's Discord server](https://discord.gg/QWHzCXX) or [GitHub Issues](https://github.com/MeGysssTaa/keiko-plugin-inspector/issues) for that.
