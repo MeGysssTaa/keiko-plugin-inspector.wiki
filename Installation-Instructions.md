@@ -31,7 +31,7 @@ When you start your server this way — with Keiko — you are much more secure.
 4. Keiko will ensure that all plugins that you run have not been tampered or infected.
 
 
-That's it! Just replace the command you use to run your server with `java -jar <path to keiko jar> <path to server jar>`, and use it every time to start your server. 
+### That's it! Just replace the command you use to run your server with `java -jar <path to keiko jar> <path to server jar>`, and use it every time to start your server. 
 
 If you had used any Java/JVM arguments to start your server, you can just pass them to Keiko as well. For example, if your previous startup command looked like this:
 
