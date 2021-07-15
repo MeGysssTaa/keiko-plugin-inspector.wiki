@@ -56,7 +56,18 @@ Keiko offers several mechanisms to protect your server:
 There's a dedicated page for each of these protection mechanisms on the wiki. Refer to the sidebar or pages list for more information.
 
 
-## Keiko says a plugin is suspicious! False positives?
+### Scanned directories
+
+Keiko treats all JAR-files in directories listed in its [`inspections.yml` configuration's](https://github.com/MeGysssTaa/keiko-plugin-inspector/blob/master/src/main/resources/config/inspections.yml) `scanned_directories` as plugins. By default, the list includes the traditional server's `plugins` folder (where you usually put all your plugins) and a few other common directories.
+
+Certain plugins may be modular, and load extra code (add-ons/extensions/expansions/modules) from other JAR-files. First of all please note that Keiko will suspend these modular functions at run-time by default — you'll have to create special [DAC rules](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Domain-Access-Control) for these plugins' modules to work. After that, make sure to add all folders from which these plugins load their modules to the aforementioned `scanned_directories` list. This will make it possible for Keiko to protect you from potential malware in these modules as well.
+
+An example of such plugin is **PlaceholderAPI**, which comes with an **"expansions"** system. Each expansion may run arbitrary Java code, and can harm your server. This is why it's important to add the path to the PlaceholderAPI's `expansions` folder in Keiko's `scanned_directories` list.
+
+(Note: PlaceholderAPI's `expansions` folder is already listed in the default configuration for you.)
+
+
+### Keiko says a plugin is suspicious! False positives?
 
 There's a variety of ways Keiko can let you know if it believes a plugin looks suspicious. For example, it could abort your server startup saying a plugin contains "Force OP", or it could display an error at run-time reporting a plugin violates run-time security policies. 
 
@@ -70,6 +81,11 @@ It's also recommended to inspect reported plugins manually, if possible (for exa
 ### Don't hesitate to ask!
 
 If you have questions and want me to help, for example, to take a look at a plugin's code that Keiko reports as malicious, [join Keiko's Discord server](https://discord.gg/QWHzCXX), and I'll be glad to help!
+
+
+### Keiko's intentions
+
+Some may think Keiko will protect your server from any type of threat. **This is wrong.** Keiko will do its best to protect you from plugins that try to destroy your server or steal your data. However, Keiko will not protect you from so-called "crashers", "dupes", and other *Minecraft-specific* bugs and exploits. It isn't going to protect your server from cheaters either — only from *malicious plugins*. 
 
 
 ### Keiko's principles
