@@ -1,6 +1,9 @@
 > This guide will help you install and run Keiko. If you're looking for information on how to *use* Keiko instead, [see this guide](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Getting-Started).
 
 
+### Warning: Keiko does not support MC 1.17+ at the moment.
+
+
 ## What is Keiko
 
 **Keiko is *not* a plugin.** Do *not* try to put it into your `plugins` folder — this will not work! Keiko is a *standalone application*, which means that it runs just like any other Java application: using `java -jar <path to keiko jar>`. Keiko acts as a *proxy*, or a *launcher* for the server/core JAR (Spigot/Paper/Bungee/whatever) you are used to. Basically, to start using Keiko, you just replace your server startup command so that you no longer launch the Minecraft server manually, but let Keiko do it. 
