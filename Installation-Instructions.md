@@ -1,7 +1,7 @@
 > This guide will help you install and run Keiko. If you're looking for information on how to *use* Keiko instead, [see this guide](https://github.com/MeGysssTaa/keiko-plugin-inspector/wiki/Getting-Started).
 
 
-### Warning: Keiko does not support MC 1.17+ at the moment.
+### Warning: Keiko does not support MC 1.17+ at the moment. (But Keiko does support Java 16+.)
 
 
 ## What is Keiko
