@@ -11,9 +11,9 @@ Here is a list of all locales Keiko supports at the moment:
 
 | Locale code | Self-name | English name and country | Author | State*
 | :---: | :---: | :---: | :---: | :---:
-`en_US` *(default)* | **English** | English (United States) | [German Vekhorev (DarksideCode)](https://github.com/MeGysssTaa)
-`ru_RU` | **Русский** | Russian (Russia) | [German Vekhorev (DarksideCode)](https://github.com/MeGysssTaa)
-`zh_CN` | **简体中文** | Simplified Chinese (China) | [ahdg6](https://github.com/ahdg6)
+`en_US` *(default)* | **English** | English (United States) | [German Vekhorev (DarksideCode)](https://github.com/MeGysssTaa) | ✔
+`ru_RU` | **Русский** | Russian (Russia) | [German Vekhorev (DarksideCode)](https://github.com/MeGysssTaa) | ✔
+`zh_CN` | **简体中文** | Simplified Chinese (China) | [ahdg6](https://github.com/ahdg6) | 🤔
 
 `*` translation states:
 * ✔ Complete and up-to-date **(approved)**.
