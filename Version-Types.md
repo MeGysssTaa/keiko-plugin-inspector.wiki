@@ -40,7 +40,7 @@ Then scroll down to the bottom of the page:
 
 ![](https://github.com/MeGysssTaa/keiko-plugin-inspector/raw/master/img/wiki/using_dev_builds_3.png)
 
-Click at the bold **keiko-dev** label to start your download. That's it!
+Click at the bold **keiko-dev** label to start your download. A `zip` archive will be downloaded. Unpack it to get your Keiko JAR, and that's it!
 
 Note that when you'll run a development build of Keiko, you'll have to confirm your awareness about its instability by answering *"yes"*:
 
