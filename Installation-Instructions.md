@@ -65,6 +65,8 @@ java -jar keiko.jar spigot.jar nogui
 
 (Keiko will pass all arguments after server file name as program arguments to the server.)
 
+### Please note that file names cannot contain spaces!
+
 
 ## What's next
 
