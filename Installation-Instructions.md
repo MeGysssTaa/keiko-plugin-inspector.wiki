@@ -51,6 +51,20 @@ Then, to use Keiko, replace it with:
 java -Xms2G -Xmx2G -jar keiko.jar spigot-1.16.5.jar
 ```
 
+Same for program arguments: if your command looked somewhat like:
+
+```
+java -jar spigot.jar nogui
+```
+
+Then, to use Keiko, replace it with:
+
+```
+java -jar keiko.jar spigot.jar nogui
+```
+
+(Keiko will pass all arguments after server file name as program arguments to the server.)
+
 
 ## What's next
 
